@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17654b">
+  <title>ISO 27001 Gap Analyzer</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#controls">Skip to controls</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Gap Analyzer<span class="brand-subtitle">INFORMATION SECURITY</span></span></div>
+    <span class="local-badge"><span aria-hidden="true"></span>Running locally</span>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">YOUR SECURITY BASELINE</p><h1 id="page-title">ISO 27001 Gap Analyzer</h1><p class="hero-description">Understand your coverage. Find the gaps. Plan your next steps.</p></div>
+      <div class="hero-note"><span class="note-icon" aria-hidden="true">↗</span><span>A practical starting point<br><strong>for your next assessment.</strong></span></div>
+    </section>
+
+    <section class="setup-panel" aria-label="Assessment setup">
+      <div class="dataset-field"><label for="dataset">Control set</label><select id="dataset"><option value="iso2022">ISO 27001:2022 · 93 controls</option><option value="sample">Bundled demo · 5 controls</option></select></div>
+      <p id="dataset-note">Start with the included control catalog and mark the controls you have implemented.</p>
+      <div class="setup-actions"><input type="file" id="import-file" accept=".json,application/json" hidden><button class="button secondary" id="import-button" type="button"><span aria-hidden="true">↑</span> Import JSON</button><button class="button primary" id="analyze-button" type="button">Run analysis <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <div class="message" id="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="section-heading"><h2 id="overview-title">Assessment overview</h2><span class="analysis-state" id="analysis-state">Loading controls…</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-label">Total controls <span class="stat-symbol" aria-hidden="true">▦</span></div><p class="stat-value" id="total-count">—</p><p class="stat-caption">In your selected control set</p></article>
+        <article class="stat-card"><div class="stat-label">Implemented <span class="stat-symbol green" aria-hidden="true">✓</span></div><p class="stat-value green" id="implemented-count">—</p><p class="stat-caption">Marked as in place</p></article>
+        <article class="stat-card"><div class="stat-label">Open gaps <span class="stat-symbol amber" aria-hidden="true">!</span></div><p class="stat-value amber" id="gaps-count">—</p><p class="stat-caption">Ready for your attention</p></article>
+        <article class="stat-card coverage-card"><div class="stat-label">Control coverage <span class="coverage-caption" id="coverage-fraction">—</span></div><p class="stat-value"><span id="coverage-count">—</span><span class="percent">%</span></p><progress id="coverage-progress" max="100" value="0" aria-label="Implemented control coverage"></progress></article>
+      </div>
+    </section>
+
+    <section class="controls-panel" id="controls" aria-labelledby="controls-title">
+      <div class="controls-heading"><div><h2 id="controls-title">Control checklist</h2><p>Check a control when it is implemented, then run your analysis.</p></div><div class="assessment-actions"><span class="saved-note" id="saved-note">Changes stay in this browser</span><button class="button secondary reset-button" id="reset-button" type="button">Reset assessment</button></div></div>
+      <div class="toolbar"><div class="filter-tabs" role="group" aria-label="Filter controls by status"><button type="button" data-filter="all" aria-pressed="true">All controls <span id="all-filter-count">0</span></button><button type="button" data-filter="gaps" aria-pressed="false">Open gaps <span id="gaps-filter-count">0</span></button><button type="button" data-filter="implemented" aria-pressed="false">Implemented <span id="implemented-filter-count">0</span></button></div><label class="search-field"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sr-only">Search controls</span><input id="search" type="search" placeholder="Search controls…"></label></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col" class="checkbox-column"><span class="sr-only">Implemented</span></th><th scope="col">Control</th><th scope="col" class="domain-column">Domain</th><th scope="col" class="status-column">Status</th></tr></thead><tbody id="controls-body"></tbody></table><p class="empty-state" id="empty-state" hidden>No controls match your search.</p></div>
+      <div class="table-footer"><span id="visible-count">Loading…</span><span>Implementation status is self-reported.</span></div>
+    </section>
+
+    <section class="export-panel" aria-labelledby="export-title"><div><h2 id="export-title">Take your assessment with you</h2><p id="export-note">Run an analysis to download a report for your next review.</p></div><div class="export-actions"><button id="download-md" class="button secondary" type="button" disabled><span aria-hidden="true">↓</span> Markdown report</button><button id="download-json" class="button secondary" type="button" disabled><span aria-hidden="true">↓</span> JSON report</button></div></section>
+    <footer><p>Local workspace <span aria-hidden="true">·</span> No account required <span aria-hidden="true">·</span> No external services</p><p>This checklist supports gap assessment; it does not verify compliance or certification.</p></footer>
+  </main>
+</body>
+</html>
